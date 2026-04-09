@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whip Pet 设置</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      body {
+        background: #f8fafc;
+        overflow: auto;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      .settings-wrap {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 16px;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .field label {
+        display: block;
+        font-size: 13px;
+        color: #475569;
+        margin-bottom: 6px;
+      }
+      .field input[type='text'],
+      .field input[type='range'] {
+        width: 100%;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .stats {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 14px;
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      button.secondary {
+        background: #e2e8f0;
+        color: #0f172a;
+      }
+      button.danger {
+        background: #fecaca;
+        color: #991b1b;
+      }
+      button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .hint {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="settings-wrap">
+      <h1>Whip Pet 设置</h1>
+
+      <div class="field">
+        <label for="pet-name">宠物名字</label>
+        <input id="pet-name" type="text" maxlength="32" />
+      </div>
+
+      <div class="field">
+        <label for="volume">音效音量 <span id="volume-val"></span></label>
+        <input id="volume" type="range" min="0" max="100" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="scale">显示大小 <span id="scale-val"></span></label>
+        <input id="scale" type="range" min="50" max="150" step="5" />
+        <div class="hint">50% ~ 150%</div>
+      </div>
+
+      <div class="field row">
+        <label for="autostart">开机自动启动</label>
+        <input id="autostart" type="checkbox" />
+      </div>
+
+      <div class="stats">
+        <div><strong>统计</strong></div>
+        <div>累计鞭打次数：<span id="stat-whips">0</span></div>
+        <div>历史最高痛苦值：<span id="stat-pain">0</span></div>
+        <div class="btn-row">
+          <button type="button" class="danger" id="btn-reset-stats">重置统计与痛苦值</button>
+        </div>
+      </div>
+
+      <p class="hint">关闭窗口将保存当前设置。</p>
+    </div>
+    <script type="module" src="js/settings-app.js"></script>
+  </body>
+</html>

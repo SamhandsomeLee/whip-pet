@@ -1,0 +1,42 @@
+{
+  "name": "whip-pet",
+  "version": "0.1.0",
+  "description": "Electron Desktop Pet - Whip Toy",
+  "main": "src/main/index.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "electron-builder",
+    "build:dir": "electron-builder --dir"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "howler": "^2.2.4",
+    "lottie-web": "^5.12.2"
+  },
+  "build": {
+    "appId": "com.whippet.app",
+    "productName": "Whip Pet",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "sign": null,
+      "signAndEditExecutable": false,
+      "signDlls": false
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
